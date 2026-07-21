@@ -982,6 +982,30 @@ h1, h2, h3 { font-family: 'Space Grotesk', 'Inter', sans-serif; }
   align-items: center;
   gap: 12px;
 }
+
+/* Botón flotante de acceso al panel (esquina inferior izquierda) */
+.admin-fab {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.2s var(--ease), background 0.2s ease;
+}
+.admin-fab:hover { transform: translateY(-2px); background: var(--color-primary-dark); }
+.admin-fab__icon { font-size: 0.95rem; }
+@media (max-width: 480px) {
+  .admin-fab { padding: 9px 13px; font-size: 0.8rem; }
+}
 .back-to-top {
   width: 42px; height: 42px;
   border-radius: 50%;

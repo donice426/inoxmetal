@@ -1,0 +1,80 @@
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <img src="img/marca/logo-inoxmetal.png" alt="InoxMetal Ingeniería — Diseño, Fabricación, Inoxidable" class="logo__img">
+      </a>
+
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Buscar productos: calderas, extractores, mesones...">
+        <button type="button" aria-label="Buscar">🔍</button>
+      </div>
+
+      <div class="header__actions">
+        <a class="header__action" href="https://wa.me/56992050142" target="_blank" rel="noopener">
+          <span class="header__action-icon">💬</span>
+          <span class="header__action-text">
+            <small>Escríbenos</small>
+            WhatsApp
+          </span>
+        </a>
+        <button class="header__action header__action--cart" id="cartToggle" type="button">
+          <span class="header__action-icon">🛒</span>
+          <span class="header__action-text">
+            <small>Mi carrito</small>
+            <span id="cartTotal">$0</span>
+          </span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- ===== NAV / MENU CON SUBMENÚS ===== -->
+    <nav class="main-nav" id="mainNav">
+      <ul class="main-nav__list">
+        <li class="main-nav__item"><a href="index.html">Inicio</a></li>
+
+        <li class="main-nav__item has-submenu">
+          <a href="productos.html">Productos <svg class="caret" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg></a>
+          <div class="submenu">
+            <div class="submenu__col">
+              <h4><span>🔥</span> Calderas para Tinajas</h4>
+              <a href="productos.html?cat=calderas">Calderas a leña</a>
+              <a href="productos.html?cat=calderas">Calderas a gas</a>
+              <a href="productos.html?cat=calderas">Serpentines</a>
+              <a href="productos.html?cat=calderas">Repuestos y accesorios</a>
+            </div>
+            <div class="submenu__col">
+              <h4><span>🐝</span> Maquinaria Apícola</h4>
+              <a href="productos.html?cat=apicola">Extractores de miel</a>
+              <a href="productos.html?cat=apicola">Maduradores</a>
+              <a href="productos.html?cat=apicola">Desoperculadores</a>
+              <a href="productos.html?cat=apicola">Filtros y decantadores</a>
+            </div>
+            <div class="submenu__col">
+              <h4><span>🔩</span> Acero Inoxidable</h4>
+              <a href="productos.html?cat=inoxidable">Mesones y lavamanos</a>
+              <a href="productos.html?cat=inoxidable">Estanques</a>
+              <a href="productos.html?cat=inoxidable">Tuberías y conexiones</a>
+              <a href="productos.html?cat=inoxidable">Planchas y barras</a>
+            </div>
+            <div class="submenu__col">
+              <h4><span>⚙️</span> Fabricación Especial</h4>
+              <a href="productos.html?cat=fabricacion">Proyectos a medida</a>
+              <a href="productos.html?cat=fabricacion">Mantención industrial</a>
+              <a href="productos.html?cat=fabricacion">Diseño y planos</a>
+              <a href="productos.html?cat=fabricacion">Instalación en terreno</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="main-nav__item"><a href="index.html#ofertas">Ofertas</a></li>
+        <li class="main-nav__item"><a href="nosotros.html">Nosotros</a></li>
+        <li class="main-nav__item"><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>

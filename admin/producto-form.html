@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuevo producto | Panel InoxMetal Ingeniería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+    <div data-include="partials/sidebar.html"></div>
+
+    <!-- ===== CONTENIDO ===== -->
+    <main class="admin-main">
+      <button class="admin-menu-toggle" id="adminMenuToggle" aria-label="Abrir menú">☰</button>
+
+      <div class="admin-topbar">
+        <div>
+          <h1 id="formTitle">Nuevo producto</h1>
+          <p>Completa los datos del producto</p>
+        </div>
+        <a href="productos.html" class="admin-btn admin-btn--outline">← Volver al listado</a>
+      </div>
+
+      <div class="admin-card">
+        <form class="admin-form" id="productForm">
+          <label>
+            Nombre del producto
+            <input type="text" name="name" required placeholder="Ej: Caldera a leña para tinaja 200L">
+          </label>
+
+          <div class="form-row">
+            <label>
+              Categoría
+              <select name="categoryId" id="categorySelect" required></select>
+            </label>
+            <label>
+              Precio (CLP)
+              <input type="number" name="price" min="0" step="1" placeholder="Ej: 189990">
+              <span class="admin-form__hint">Déjalo vacío si el precio depende de cada proyecto ("a cotizar").</span>
+            </label>
+          </div>
+
+          <label>
+            Etiqueta (opcional)
+            <select name="badge">
+              <option value="">Sin etiqueta</option>
+              <option value="Nuevo">Nuevo</option>
+              <option value="Oferta">Oferta</option>
+              <option value="Más vendido">Más vendido</option>
+            </select>
+          </label>
+
+          <label>
+            Descripción
+            <textarea name="description" rows="4" placeholder="Descripción breve del producto"></textarea>
+          </label>
+
+          <label>
+            Foto del producto
+            <input type="file" name="photo" id="photoInput" accept="image/*">
+            <span class="admin-form__hint">Sube una imagen (JPG o PNG). Será la imagen principal del producto en todo el sitio. Por ahora se guarda en este mismo navegador.</span>
+          </label>
+
+          <div class="admin-form__preview" id="photoPreview" hidden>
+            <img id="photoPreviewImg" alt="Vista previa de la foto">
+            <button type="button" class="admin-btn admin-btn--outline admin-btn--sm" id="photoRemove">Quitar imagen</button>
+          </div>
+
+          <div class="admin-form__actions">
+            <button type="submit" class="admin-btn">💾 Guardar producto</button>
+            <a href="productos.html" class="admin-btn admin-btn--outline">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/include.js"></script>
+  <script src="../js/store-data.js"></script>
+  <script src="js/admin-auth.js"></script>
+  <script src="js/admin-ui.js"></script>
+  <script src="js/producto-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+  <!-- ===== CATEGORÍAS DESTACADAS ===== -->
+  <!-- Se generan dinámicamente según las categorías más compradas (js/home.js).
+       Mientras no haya compras, se muestra el estado vacío. -->
+  <section class="categorias" id="categorias">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="section-eyebrow">Catálogo</span>
+        <h2>Categorías destacadas</h2>
+        <p>Las categorías más solicitadas por nuestros clientes</p>
+      </div>
+
+      <div class="categorias__grid categorias__grid--4" id="featuredCategoriesGrid"></div>
+
+      <div class="categorias__empty" id="categoriesEmpty" hidden>
+        <img src="img/mascota/mascota-idea.png" alt="" class="empty-mascota">
+        <p>Todavía no hay categorías destacadas.<br>Se destacarán automáticamente según las categorías más compradas.</p>
+        <a href="productos.html" class="btn btn--primary">Ver catálogo completo</a>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos | Panel InoxMetal Ingeniería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+    <div data-include="partials/sidebar.html"></div>
+
+    <!-- ===== CONTENIDO ===== -->
+    <main class="admin-main">
+      <button class="admin-menu-toggle" id="adminMenuToggle" aria-label="Abrir menú">☰</button>
+
+      <div class="admin-topbar">
+        <div>
+          <h1>Productos</h1>
+          <p>Sube, edita y elimina productos del catálogo</p>
+        </div>
+        <a href="producto-form.html" class="admin-btn">+ Nuevo producto</a>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="productsTable"></tbody>
+          </table>
+          <p class="admin-empty" id="productsEmpty" hidden>Todavía no hay productos. Crea el primero con "+ Nuevo producto".</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/include.js"></script>
+  <script src="../js/store-data.js"></script>
+  <script src="js/admin-auth.js"></script>
+  <script src="js/admin-ui.js"></script>
+  <script src="js/productos.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Panel InoxMetal Ingeniería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+    <div data-include="partials/sidebar.html"></div>
+
+    <!-- ===== CONTENIDO ===== -->
+    <main class="admin-main">
+      <button class="admin-menu-toggle" id="adminMenuToggle" aria-label="Abrir menú">☰</button>
+
+      <div class="admin-topbar">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Resumen general de tu tienda</p>
+        </div>
+        <a href="producto-form.html" class="admin-btn">+ Nuevo producto</a>
+      </div>
+
+      <div class="admin-stats" id="adminStats"></div>
+
+      <div class="admin-card">
+        <h2>Últimos pedidos</h2>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Pedido</th>
+                <th>Fecha</th>
+                <th>Productos</th>
+                <th>Total</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="recentOrders"></tbody>
+          </table>
+          <p class="admin-empty" id="ordersEmpty" hidden>Aún no hay pedidos registrados. Aparecerán aquí apenas un cliente finalice una compra por el carrito.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/include.js"></script>
+  <script src="../js/store-data.js"></script>
+  <script src="js/admin-auth.js"></script>
+  <script src="js/admin-ui.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

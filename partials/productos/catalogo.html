@@ -1,0 +1,21 @@
+  <!-- ===== CATÁLOGO ===== -->
+  <section class="catalogo">
+    <div class="container">
+      <div class="catalogo__filters" id="categoryFilters">
+        <button class="filter-chip is-active" data-cat="all">Todas</button>
+        <!-- Los filtros de categoría se generan vía JS -->
+      </div>
+
+      <p class="catalogo__count" id="resultsCount"></p>
+
+      <div class="productos__grid" id="productsGrid">
+        <!-- Las tarjetas de producto se generan vía JS (js/productos.js) -->
+      </div>
+
+      <div class="catalogo__empty" id="emptyState" hidden>
+        <img src="img/mascota/mascota-idea.png" alt="" class="empty-mascota">
+        <p>No encontramos productos en esta categoría todavía.<br>Escríbenos por WhatsApp y te ayudamos a cotizar.</p>
+        <a href="https://wa.me/56992050142" target="_blank" rel="noopener" class="btn btn--whatsapp">💬 Cotizar por WhatsApp</a>
+      </div>
+    </div>
+  </section>

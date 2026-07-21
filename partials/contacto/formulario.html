@@ -1,0 +1,33 @@
+      <form class="contacto-form reveal" id="contactForm">
+        <h2>Envíanos un mensaje</h2>
+        <div class="form-row">
+          <label>
+            Nombre
+            <input type="text" name="nombre" required>
+          </label>
+          <label>
+            Teléfono
+            <input type="tel" name="telefono" required>
+          </label>
+        </div>
+        <label>
+          Correo electrónico
+          <input type="email" name="email" required>
+        </label>
+        <label>
+          ¿Qué necesitas?
+          <select name="asunto">
+            <option>Calderas para Tinajas</option>
+            <option>Maquinaria Apícola</option>
+            <option>Acero Inoxidable</option>
+            <option>Fabricación Especial</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label>
+          Mensaje
+          <textarea name="mensaje" rows="5" required></textarea>
+        </label>
+        <button type="submit" class="btn btn--primary btn--block">Enviar mensaje</button>
+        <p class="contacto-form__note" id="formNote" hidden>¡Gracias! Tu mensaje quedó registrado, también puedes escribirnos directo por WhatsApp para una respuesta más rápida.</p>
+      </form>

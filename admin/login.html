@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión | Panel InoxMetal Ingeniería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-login">
+    <div class="admin-login__card">
+      <div class="admin-login__logo">
+        <span class="logo__icon">IM</span>
+        <span class="logo__text">InoxMetal <strong>Ingeniería</strong></span>
+      </div>
+      <img src="../img/mascota/mascota-laptop.png" alt="" class="admin-login__mascota">
+      <h1>Panel de administración</h1>
+      <p>Acceso solo para correos autorizados del dueño.</p>
+
+      <p class="admin-login__error" id="loginError" hidden>Correo o contraseña incorrectos.</p>
+
+      <form id="loginForm">
+        <label>
+          Correo autorizado
+          <input type="email" name="email" autocomplete="username" placeholder="tucorreo@ejemplo.com" required>
+        </label>
+        <label>
+          Contraseña
+          <input type="password" name="pass" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="btn btn--primary btn--block">Ingresar</button>
+      </form>
+
+      <p class="admin-login__hint">Demo: correo <strong>inoxmetalingenieria@gmail.com</strong> / contraseña <strong>inox2026</strong></p>
+    </div>
+  </div>
+
+  <script src="js/admin-auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

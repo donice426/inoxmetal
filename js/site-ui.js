@@ -11,6 +11,38 @@ document.addEventListener('includes:loaded', () => {
 
   const formatPrice = StoreData.formatPrice;
 
+  /* ---------- MENÚ DE PRODUCTOS Y FOOTER (dinámicos desde los datos) ---------- */
+  (function buildProductMenus() {
+    const categories = StoreData.getCategories();
+    const products = StoreData.getProducts();
+
+    // Submenú del header: una columna por categoría, con sus productos
+    const submenu = document.getElementById('mainSubmenu');
+    if (submenu) {
+      submenu.innerHTML = categories.map(cat => {
+        const items = products.filter(p => p.categoryId === cat.id);
+        const links = items.length
+          ? items.map(p => `<a href="productos.html?cat=${cat.id}">${p.name}</a>`).join('')
+          : `<a href="productos.html?cat=${cat.id}">Ver productos</a>`;
+        return `
+          <div class="submenu__col">
+            <h4><span>${cat.icon}</span> ${cat.name}</h4>
+            ${links}
+          </div>`;
+      }).join('');
+      // Ajusta el número de columnas según cuántas categorías haya
+      submenu.style.setProperty('--submenu-cols', categories.length);
+    }
+
+    // Categorías del footer
+    const footerCats = document.getElementById('footerCategories');
+    if (footerCats) {
+      footerCats.innerHTML = categories
+        .map(cat => `<a href="productos.html?cat=${cat.id}">${cat.name}</a>`)
+        .join('');
+    }
+  })();
+
   /* ---------- MENÚ MÓVIL ---------- */
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
@@ -195,6 +227,43 @@ document.addEventListener('includes:loaded', () => {
   }
 
   renderCart();
+
+  /* ---------- CARRUSEL DE FICHAS / FLYERS (página Nosotros) ---------- */
+  const flyerTrack = document.getElementById('flyerTrack');
+  const flyerDots = document.getElementById('flyerDots');
+  if (flyerTrack) {
+    const total = flyerTrack.children.length;
+    let idx = 0;
+    let timer;
+
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('button');
+      if (i === 0) dot.classList.add('is-active');
+      dot.setAttribute('aria-label', `Ir a la ficha ${i + 1}`);
+      dot.addEventListener('click', () => { goFlyer(i); resetTimer(); });
+      flyerDots.appendChild(dot);
+    }
+
+    function goFlyer(i) {
+      idx = (i + total) % total;
+      flyerTrack.style.transform = `translateX(-${idx * 100}%)`;
+      [...flyerDots.children].forEach((d, j) => d.classList.toggle('is-active', j === idx));
+    }
+    function startTimer() { timer = setInterval(() => goFlyer(idx + 1), 5000); }
+    function resetTimer() { clearInterval(timer); startTimer(); }
+
+    const prev = document.getElementById('flyerPrev');
+    const next = document.getElementById('flyerNext');
+    if (prev) prev.addEventListener('click', () => { goFlyer(idx - 1); resetTimer(); });
+    if (next) next.addEventListener('click', () => { goFlyer(idx + 1); resetTimer(); });
+
+    const carousel = document.getElementById('flyerCarousel');
+    if (carousel) {
+      carousel.addEventListener('mouseenter', () => clearInterval(timer));
+      carousel.addEventListener('mouseleave', startTimer);
+    }
+    startTimer();
+  }
 
   /* ---------- HEADER DINÁMICO AL HACER SCROLL ---------- */
   const header = document.getElementById('header');

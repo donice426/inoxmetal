@@ -13,10 +13,9 @@ document.addEventListener('includes:loaded', () => {
 
   // Imagen (mascota) que representa a cada categoría
   const CATEGORY_MASCOTS = {
-    calderas: 'mascota-corte.png',
     apicola: 'mascota-inspeccion.png',
+    cerveza: 'mascota-engranaje.png',
     inoxidable: 'mascota-medicion.png',
-    fabricacion: 'mascota-planos.png',
   };
 
   function renderFeaturedCategories() {

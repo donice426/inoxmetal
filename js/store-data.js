@@ -1,8 +1,12 @@
 /* =========================================
    INOX METAL INGENIERÍA - CAPA DE DATOS COMPARTIDA
    Simula una base de datos usando localStorage.
-   Usada tanto por el sitio público (js/main.js) como
-   por el panel de administración (admin/js/admin.js).
+   Es la ÚNICA fuente de verdad: de aquí se arman el menú de
+   productos, el footer, el catálogo y las secciones destacadas.
+
+   👉 Para agregar/ordenar productos: edita DEFAULT_CATEGORIES y
+      DEFAULT_PRODUCTS, y sube el número de SEED_VERSION para que
+      los cambios se apliquen en todos los navegadores.
    ========================================= */
 
 const StoreData = (() => {
@@ -10,18 +14,22 @@ const StoreData = (() => {
     categories: 'inox_categories',
     products: 'inox_products',
     orders: 'inox_orders',
-    demoCleared: 'inox_demo_cleared',
+    seedVersion: 'inox_seed_version',
   };
 
+  // Sube este número cada vez que cambies las categorías o los productos.
+  const SEED_VERSION = '2026-07-cat-v2';
+
+  // ---------- CATEGORÍAS ----------
   const DEFAULT_CATEGORIES = [
-    { id: 'calderas', name: 'Calderas para Tinajas', icon: '🔥', desc: 'Calderas a leña, a gas, serpentines y repuestos' },
-    { id: 'apicola', name: 'Maquinaria Apícola', icon: '🐝', desc: 'Extractores, maduradores y desoperculadores' },
-    { id: 'inoxidable', name: 'Acero Inoxidable', icon: '🔩', desc: 'Mesones, estanques, tuberías y planchas' },
-    { id: 'fabricacion', name: 'Fabricación Especial', icon: '⚙️', desc: 'Proyectos a medida, mantención e instalación' },
+    { id: 'apicola', name: 'Maquinaria Apícola', icon: '🐝', desc: 'Extractores de miel y bateas desoperculadoras' },
+    { id: 'cerveza', name: 'Cervecería Artesanal', icon: '🍺', desc: 'Fermentadores y equipos para cerveza artesanal' },
+    { id: 'inoxidable', name: 'Acero Inoxidable', icon: '🔩', desc: 'Estanques y equipos en acero inoxidable' },
   ];
 
-  // El catálogo parte vacío: el administrador crea sus propios productos
-  // (cada uno con su foto) desde el panel.
+  // ---------- PRODUCTOS ----------
+  // El catálogo parte VACÍO. Los productos se cargarán más adelante, cuando
+  // exista la base de datos / el panel de administración conectado.
   const DEFAULT_PRODUCTS = [];
 
   function readKey(key, fallback) {
@@ -38,23 +46,20 @@ const StoreData = (() => {
   }
 
   function ensureSeeded() {
-    if (localStorage.getItem(KEYS.categories) === null) {
-      writeKey(KEYS.categories, DEFAULT_CATEGORIES);
-    }
-    if (localStorage.getItem(KEYS.products) === null) {
-      writeKey(KEYS.products, DEFAULT_PRODUCTS);
-    }
+    // Las categorías siempre reflejan el código (no hay editor de categorías).
+    writeKey(KEYS.categories, DEFAULT_CATEGORIES);
+
     if (localStorage.getItem(KEYS.orders) === null) {
       writeKey(KEYS.orders, []);
     }
 
-    // Limpieza única de los productos de ejemplo (demo). Los navegadores que
-    // probaron el sitio antes tienen guardados los 8 productos de muestra; esto
-    // los borra UNA sola vez para que el catálogo parta vacío. No vuelve a
-    // ejecutarse, así que los productos que cree el administrador se conservan.
-    if (localStorage.getItem(KEYS.demoCleared) === null) {
-      writeKey(KEYS.products, []);
-      localStorage.setItem(KEYS.demoCleared, '1');
+    // Productos: se (re)siembran cuando cambia SEED_VERSION. Así, mientras
+    // armamos el catálogo, los cambios aparecen en todos los navegadores.
+    if (localStorage.getItem(KEYS.seedVersion) !== SEED_VERSION) {
+      writeKey(KEYS.products, DEFAULT_PRODUCTS);
+      localStorage.setItem(KEYS.seedVersion, SEED_VERSION);
+    } else if (localStorage.getItem(KEYS.products) === null) {
+      writeKey(KEYS.products, DEFAULT_PRODUCTS);
     }
   }
 
@@ -66,6 +71,7 @@ const StoreData = (() => {
 
     getProducts: () => readKey(KEYS.products, DEFAULT_PRODUCTS),
     saveProducts: (products) => writeKey(KEYS.products, products),
+    productsByCategory: (catId) => readKey(KEYS.products, DEFAULT_PRODUCTS).filter(p => p.categoryId === catId),
 
     getOrders: () => readKey(KEYS.orders, []),
     saveOrders: (orders) => writeKey(KEYS.orders, orders),

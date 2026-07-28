@@ -1,0 +1,9 @@
+# Bloquea el acceso directo por navegador a la carpeta de configuración.
+# Sus archivos solo deben incluirse desde PHP (require), nunca servirse.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

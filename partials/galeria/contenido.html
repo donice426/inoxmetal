@@ -1,17 +1,11 @@
-  <!-- ===== GALERÍA =====
-       Estructura lista para cargar imágenes con su descripción.
-       Cada elemento .galeria-item lleva una imagen y un texto que
-       explica lo que se ve. Por ahora se muestra el estado vacío;
-       cuando tengamos las fotos, se reemplaza este bloque por la grilla.
-       Ejemplo de item (para cuando agreguemos fotos):
-       <figure class="galeria-item">
-         <img src="img/galeria/ejemplo.jpg" alt="...">
-         <figcaption>Descripción de lo que se ve en la imagen.</figcaption>
-       </figure>
-  -->
+  <!-- ===== GALERÍA (se llena desde el panel) ===== -->
   <section class="galeria">
     <div class="container">
-      <div class="placeholder-box reveal">
+      <div id="galeriaContent" hidden>
+        <div class="galeria-grid" id="galeriaGrid"></div>
+      </div>
+
+      <div class="placeholder-box reveal" id="galeriaEmpty" hidden>
         <img src="img/mascota/mascota-planos.png" alt="" class="placeholder-box__mascota">
         <h2>Pronto publicaremos nuestra galería</h2>
         <p>Aquí mostraremos fotos de nuestros equipos, fabricaciones y proyectos,

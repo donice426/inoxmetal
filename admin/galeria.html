@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería | Panel InoxMetal Ingeniería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+    <div data-include="partials/sidebar.html"></div>
+
+    <main class="admin-main">
+      <button class="admin-menu-toggle" id="adminMenuToggle" aria-label="Abrir menú">☰</button>
+
+      <div class="admin-topbar">
+        <div>
+          <h1>Galería</h1>
+          <p>Sube imágenes con una descripción para la página "Galería"</p>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h2>Agregar imagen</h2>
+        <form class="admin-form" id="galeriaForm">
+          <label>
+            Imagen
+            <input type="file" name="photo" id="photoInput" accept="image/*" required>
+            <span class="admin-form__hint">Sube una imagen (JPG o PNG). Se optimiza automáticamente.</span>
+          </label>
+          <div class="admin-form__preview" id="photoPreview" hidden>
+            <img id="photoPreviewImg" alt="Vista previa">
+            <button type="button" class="admin-btn admin-btn--outline admin-btn--sm" id="photoRemove">Quitar imagen</button>
+          </div>
+          <label>
+            Descripción
+            <textarea name="caption" rows="2" placeholder="Explica brevemente lo que se ve en la imagen"></textarea>
+          </label>
+          <div class="admin-form__actions">
+            <button type="submit" class="admin-btn">＋ Publicar imagen</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="admin-card">
+        <h2>Imágenes publicadas</h2>
+        <div class="admin-cards-grid" id="galeriaList"></div>
+        <p class="admin-empty" id="galeriaEmpty" hidden>Aún no has publicado imágenes. Sube la primera con el formulario de arriba.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/core/storage.js"></script>
+  <script src="../js/core/http.js"></script>
+  <script src="../js/core/utils.js"></script>
+  <script src="../js/data/datasource.js"></script>
+  <script src="../js/data/store.js"></script>
+  <script src="../js/auth/admin-auth.js"></script>
+  <script src="../js/ui/include.js"></script>
+  <script src="js/admin-ui.js"></script>
+  <script src="js/pages/galeria.js"></script>
+</body>
+</html>

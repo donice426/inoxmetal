@@ -1,0 +1,22 @@
+# =========================================
+# InoxMetal Ingeniería - API (Apache / Hostinger)
+# =========================================
+
+# Sin listado de directorios.
+Options -Indexes
+
+# Bloquea el acceso directo a los archivos de esquema SQL.
+<FilesMatch "\.(sql)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Fuerza UTF-8 en las respuestas PHP.
+<IfModule mod_php.c>
+    php_value default_charset "UTF-8"
+</IfModule>

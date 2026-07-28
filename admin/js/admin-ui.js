@@ -2,18 +2,18 @@
    INOX METAL INGENIERÍA - UI COMPARTIDA DEL PANEL
    Verificación de sesión, menú lateral y cierre de sesión.
    Se incluye en todas las páginas del panel (excepto login.html).
-   Espera "includes:loaded" porque el sidebar (admin/partials/sidebar.html)
-   se inserta de forma asíncrona (ver js/include.js).
+   Espera "includes:loaded" porque el sidebar se inserta de forma
+   asíncrona (ver js/ui/include.js).
    ========================================= */
 
-AdminAuth.requireAuth();
+Inox.adminAuth.requireAuth();
 
 document.addEventListener('includes:loaded', () => {
   const userLabel = document.getElementById('adminUser');
-  if (userLabel) userLabel.textContent = `Sesión: ${AdminAuth.currentUser() || 'admin'}`;
+  if (userLabel) userLabel.textContent = `Sesión: ${Inox.adminAuth.currentUser() || 'admin'}`;
 
   const logoutBtn = document.getElementById('logoutBtn');
-  if (logoutBtn) logoutBtn.addEventListener('click', () => AdminAuth.logout());
+  if (logoutBtn) logoutBtn.addEventListener('click', () => Inox.adminAuth.logout());
 
   const menuToggle = document.getElementById('adminMenuToggle');
   const sidebar = document.getElementById('adminSidebar');

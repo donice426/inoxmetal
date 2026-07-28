@@ -11,6 +11,14 @@
       </div>
 
       <div class="header__actions">
+        <!-- Cuenta de cliente: el texto/enlace se actualiza según la sesión (js/ui/site-ui.js) -->
+        <a class="header__action header__action--account" id="accountAction" href="cuenta.html">
+          <span class="header__action-icon">👤</span>
+          <span class="header__action-text">
+            <small id="accountSmall">Mi cuenta</small>
+            <span id="accountLabel">Iniciar sesión</span>
+          </span>
+        </a>
         <a class="header__action" href="https://wa.me/56992050142" target="_blank" rel="noopener">
           <span class="header__action-icon">💬</span>
           <span class="header__action-text">
@@ -42,7 +50,7 @@
 
         <li class="main-nav__item has-submenu">
           <a href="productos.html">Productos <svg class="caret" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg></a>
-          <!-- Submenú generado dinámicamente desde las categorías y productos (js/site-ui.js) -->
+          <!-- Submenú generado dinámicamente desde las categorías y productos (js/ui/site-ui.js) -->
           <div class="submenu" id="mainSubmenu"></div>
         </li>
 

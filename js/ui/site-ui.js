@@ -1,36 +1,53 @@
 /* =========================================
    INOX METAL INGENIERÍA - UI COMPARTIDA
-   Menú, header, carrito y reveal-on-scroll.
+   Menú, header, carrito, contenido dinámico y reveal-on-scroll.
    Se incluye en TODAS las páginas públicas del sitio.
-   Requiere que js/store-data.js y js/include.js se carguen antes.
-   Espera el evento "includes:loaded" (ver js/include.js) porque
-   el header, el carrito, etc. se insertan de forma asíncrona.
+   Lee los datos a través de Inox.store (asíncrono) para que funcione
+   igual con localStorage (hoy) o con PHP/MySQL (después).
+   Espera "includes:loaded" porque el header, el carrito, etc. se
+   insertan de forma asíncrona (ver js/ui/include.js).
    ========================================= */
 
-document.addEventListener('includes:loaded', () => {
+document.addEventListener('includes:loaded', async () => {
 
-  const formatPrice = StoreData.formatPrice;
+  const { formatPrice, esc } = Inox.utils;
+
+  /* ---------- CUENTA DE CLIENTE (estado en el header) ---------- */
+  async function renderAccountState() {
+    const small = document.getElementById('accountSmall');
+    const label = document.getElementById('accountLabel');
+    if (!small || !label) return;
+
+    const customer = await Inox.customerAuth.current();
+    if (customer) {
+      const firstName = customer.name.split(' ')[0];
+      small.textContent = 'Hola,';
+      label.textContent = firstName;
+    } else {
+      small.textContent = 'Mi cuenta';
+      label.textContent = 'Iniciar sesión';
+    }
+  }
+  await renderAccountState();
 
   /* ---------- MENÚ DE PRODUCTOS Y FOOTER (dinámicos desde los datos) ---------- */
-  (function buildProductMenus() {
-    const categories = StoreData.getCategories();
-    const products = StoreData.getProducts();
+  async function buildProductMenus() {
+    const categories = await Inox.store.categories.getAll();
 
-    // Submenú del header: una columna por categoría, con sus productos
+    // Submenú del header: una columna por categoría, con sus líneas (items)
     const submenu = document.getElementById('mainSubmenu');
     if (submenu) {
-      submenu.innerHTML = categories.map(cat => {
-        const items = products.filter(p => p.categoryId === cat.id);
+      submenu.innerHTML = categories.map((cat) => {
+        const items = cat.items || [];
         const links = items.length
-          ? items.map(p => `<a href="productos.html?cat=${cat.id}">${p.name}</a>`).join('')
+          ? items.map((name) => `<a href="productos.html?cat=${cat.id}">${esc(name)}</a>`).join('')
           : `<a href="productos.html?cat=${cat.id}">Ver productos</a>`;
         return `
           <div class="submenu__col">
-            <h4><span>${cat.icon}</span> ${cat.name}</h4>
+            <h4><span>${cat.icon}</span> ${esc(cat.name)}</h4>
             ${links}
           </div>`;
       }).join('');
-      // Ajusta el número de columnas según cuántas categorías haya
       submenu.style.setProperty('--submenu-cols', categories.length);
     }
 
@@ -38,10 +55,11 @@ document.addEventListener('includes:loaded', () => {
     const footerCats = document.getElementById('footerCategories');
     if (footerCats) {
       footerCats.innerHTML = categories
-        .map(cat => `<a href="productos.html?cat=${cat.id}">${cat.name}</a>`)
+        .map((cat) => `<a href="productos.html?cat=${cat.id}">${esc(cat.name)}</a>`)
         .join('');
     }
-  })();
+  }
+  await buildProductMenus();
 
   /* ---------- MENÚ MÓVIL ---------- */
   const menuToggle = document.getElementById('menuToggle');
@@ -54,7 +72,7 @@ document.addEventListener('includes:loaded', () => {
     });
   }
 
-  document.querySelectorAll('.has-submenu > a').forEach(link => {
+  document.querySelectorAll('.has-submenu > a').forEach((link) => {
     link.addEventListener('click', (e) => {
       if (window.innerWidth <= 860) {
         e.preventDefault();
@@ -64,6 +82,8 @@ document.addEventListener('includes:loaded', () => {
   });
 
   /* ---------- CARRITO DE COMPRAS ---------- */
+  // El carrito es propio del navegador (se mantiene en localStorage tanto
+  // en modo local como en api); al finalizar se crea un pedido vía Inox.store.
   const CART_KEY = 'inoxmetal_cart';
   let cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
 
@@ -100,11 +120,11 @@ document.addEventListener('includes:loaded', () => {
       return;
     }
 
-    cartItemsEl.innerHTML = cart.map(item => `
+    cartItemsEl.innerHTML = cart.map((item) => `
       <div class="cart-item" data-id="${item.id}">
-        <div class="cart-item__img">${StoreData.productThumb(item)}</div>
+        <div class="cart-item__img">${Inox.utils.productThumb(item)}</div>
         <div class="cart-item__info">
-          <div class="cart-item__title">${item.name}</div>
+          <div class="cart-item__title">${esc(item.name)}</div>
           <div class="cart-item__price">${formatPrice(item.price)}</div>
           <div class="cart-item__qty">
             <button class="qty-decrease" data-id="${item.id}">-</button>
@@ -124,11 +144,11 @@ document.addEventListener('includes:loaded', () => {
     cartCountEl.classList.add('is-bumped');
   }
 
-  function addToCart(id, button) {
-    const product = StoreData.getProducts().find(p => p.id === id);
+  async function addToCart(id, button) {
+    const product = await Inox.store.products.getById(id);
     if (!product || product.price === null) return;
 
-    const existing = cart.find(item => item.id === id);
+    const existing = cart.find((item) => item.id === id);
     if (existing) {
       existing.qty += 1;
     } else {
@@ -152,18 +172,18 @@ document.addEventListener('includes:loaded', () => {
   }
 
   function updateQty(id, delta) {
-    const item = cart.find(i => i.id === id);
+    const item = cart.find((i) => i.id === id);
     if (!item) return;
     item.qty += delta;
     if (item.qty <= 0) {
-      cart = cart.filter(i => i.id !== id);
+      cart = cart.filter((i) => i.id !== id);
     }
     saveCart();
     renderCart();
   }
 
   function removeFromCart(id) {
-    cart = cart.filter(i => i.id !== id);
+    cart = cart.filter((i) => i.id !== id);
     saveCart();
     renderCart();
   }
@@ -202,22 +222,22 @@ document.addEventListener('includes:loaded', () => {
 
   const cartCheckout = document.getElementById('cartCheckout');
   if (cartCheckout) {
-    cartCheckout.addEventListener('click', (e) => {
+    cartCheckout.addEventListener('click', async (e) => {
       e.preventDefault();
       if (cart.length === 0) return;
 
       const total = getCartTotal();
-      StoreData.addOrder({
-        id: StoreData.generateId('order'),
+      await Inox.store.orders.add({
+        id: Inox.utils.generateId('order'),
         date: new Date().toISOString(),
-        items: cart.map(item => ({ id: item.id, name: item.name, qty: item.qty, price: item.price })),
+        items: cart.map((item) => ({ id: item.id, name: item.name, qty: item.qty, price: item.price })),
         total,
         status: 'Pendiente',
       });
 
-      const lines = cart.map(item => `- ${item.name} x${item.qty} (${formatPrice(item.price * item.qty)})`);
+      const lines = cart.map((item) => `- ${item.name} x${item.qty} (${formatPrice(item.price * item.qty)})`);
       const message = `Hola, quiero cotizar/comprar los siguientes productos:%0A${encodeURIComponent(lines.join('\n'))}%0A%0ATotal: ${formatPrice(total)}`;
-      window.open(`https://wa.me/56992050142?text=${message}`, '_blank');
+      window.open(`https://wa.me/${Inox.utils.whatsapp}?text=${message}`, '_blank');
 
       cart = [];
       saveCart();
@@ -228,7 +248,82 @@ document.addEventListener('includes:loaded', () => {
 
   renderCart();
 
-  /* ---------- CARRUSEL DE FICHAS / FLYERS (página Nosotros) ---------- */
+  /* ---------- CONTENIDO PUBLICADO DESDE EL PANEL ---------- */
+  /* Soluciones de ingeniería, Proyectos y Galería se administran en /admin
+     y se leen desde Inox.store.content. Cada bloque solo actúa si su
+     contenedor existe en la página actual; si no hay elementos, se muestra
+     el estado vacío (placeholder) ya presente en el HTML. */
+  function toggleContent(contentEl, emptyEl, hasItems) {
+    if (contentEl) contentEl.hidden = !hasItems;
+    if (emptyEl) emptyEl.hidden = hasItems;
+  }
+
+  // --- Soluciones de ingeniería ---
+  async function renderSoluciones() {
+    const grid = document.getElementById('solucionesGrid');
+    if (!grid) return;
+    const items = await Inox.store.content.soluciones.getAll();
+    toggleContent(
+      document.getElementById('solucionesContent'),
+      document.getElementById('solucionesEmpty'),
+      items.length > 0
+    );
+    grid.innerHTML = items.map((s) => `
+      <article class="servicio-card is-visible">
+        <span class="servicio-card__icon">${esc(s.icon) || '🛠️'}</span>
+        <h3>${esc(s.title)}</h3>
+        <p>${esc(s.description)}</p>
+      </article>
+    `).join('');
+  }
+  await renderSoluciones();
+
+  // --- Proyectos ---
+  async function renderProyectos() {
+    const grid = document.getElementById('proyectosGrid');
+    if (!grid) return;
+    const items = await Inox.store.content.proyectos.getAll();
+    toggleContent(
+      document.getElementById('proyectosContent'),
+      document.getElementById('proyectosEmpty'),
+      items.length > 0
+    );
+    grid.innerHTML = items.map((p) => `
+      <article class="proyecto-card">
+        <div class="proyecto-card__img">${p.image
+          ? `<img src="${p.image}" alt="${esc(p.title)}" loading="lazy">`
+          : '<span>🏗️</span>'}</div>
+        <div class="proyecto-card__body">
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.description)}</p>
+        </div>
+      </article>
+    `).join('');
+  }
+  await renderProyectos();
+
+  // --- Galería ---
+  async function renderGaleria() {
+    const grid = document.getElementById('galeriaGrid');
+    if (!grid) return;
+    const items = await Inox.store.content.galeria.getAll();
+    toggleContent(
+      document.getElementById('galeriaContent'),
+      document.getElementById('galeriaEmpty'),
+      items.length > 0
+    );
+    grid.innerHTML = items.map((g) => `
+      <figure class="galeria-item">
+        <a href="${g.image}" target="_blank" rel="noopener">
+          <img src="${g.image}" alt="${esc(g.caption)}" loading="lazy">
+        </a>
+        ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}
+      </figure>
+    `).join('');
+  }
+  await renderGaleria();
+
+  /* ---------- CARRUSEL DE FICHAS / FLYERS (página Empresa) ---------- */
   const flyerTrack = document.getElementById('flyerTrack');
   const flyerDots = document.getElementById('flyerDots');
   if (flyerTrack) {
@@ -283,19 +378,19 @@ document.addEventListener('includes:loaded', () => {
   /* ---------- REVELADO AL HACER SCROLL ---------- */
   const revealEls = document.querySelectorAll('.reveal');
   const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-visible');
         revealObserver.unobserve(entry.target);
       }
     });
   }, { threshold: 0.15 });
-  revealEls.forEach(el => revealObserver.observe(el));
+  revealEls.forEach((el) => revealObserver.observe(el));
 
   /* ---------- CONTADOR ANIMADO DE ESTADÍSTICAS ---------- */
   const statNumbers = document.querySelectorAll('.stat__number');
   const statsObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+    entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       const el = entry.target;
       const target = parseInt(el.dataset.count, 10);
@@ -312,5 +407,5 @@ document.addEventListener('includes:loaded', () => {
       statsObserver.unobserve(el);
     });
   }, { threshold: 0.4 });
-  statNumbers.forEach(el => statsObserver.observe(el));
+  statNumbers.forEach((el) => statsObserver.observe(el));
 });

@@ -1,0 +1,94 @@
+  <!-- ===== CUENTA: acceso (invitado) o perfil (con sesión) =====
+       js/pages/cuenta.js muestra el bloque que corresponda según Inox.customerAuth. -->
+  <section class="cuenta-page">
+    <div class="container">
+
+      <!-- ---------- INVITADO: iniciar sesión / crear cuenta ---------- -->
+      <div class="auth" id="cuentaAuth" hidden>
+        <aside class="auth__aside">
+          <span class="auth__aside-badge">InoxMetal Ingeniería</span>
+          <h2>¡Hola de nuevo! 👋</h2>
+          <p>Inicia sesión o crea tu cuenta para agilizar tus compras, cotizaciones y el seguimiento de tus pedidos.</p>
+          <img src="img/mascota/mascota-laptop.png" alt="" class="auth__mascota">
+        </aside>
+
+        <div class="auth__main">
+          <div class="auth__tabs" role="tablist">
+            <button type="button" class="auth__tab is-active" data-tab="login">Iniciar sesión</button>
+            <button type="button" class="auth__tab" data-tab="register">Crear cuenta</button>
+          </div>
+
+          <div class="auth__panel" id="panelLogin">
+            <form id="loginCustomerForm" class="auth__form">
+              <p class="auth__error" id="loginError" hidden></p>
+              <label class="auth__field">
+                <span>Correo electrónico</span>
+                <input type="email" name="email" required autocomplete="username" placeholder="tucorreo@ejemplo.com">
+              </label>
+              <label class="auth__field">
+                <span>Contraseña</span>
+                <input type="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+              </label>
+              <button type="submit" class="btn btn--primary btn--block">Iniciar sesión</button>
+              <p class="auth__switch">¿No tienes cuenta? <button type="button" class="auth__link" data-goto="register">Créala aquí</button></p>
+            </form>
+          </div>
+
+          <div class="auth__panel" id="panelRegister" hidden>
+            <form id="registerCustomerForm" class="auth__form">
+              <p class="auth__error" id="registerError" hidden></p>
+              <label class="auth__field">
+                <span>Nombre completo</span>
+                <input type="text" name="name" required autocomplete="name" placeholder="Tu nombre">
+              </label>
+              <label class="auth__field">
+                <span>Correo electrónico</span>
+                <input type="email" name="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com">
+              </label>
+              <label class="auth__field">
+                <span>Teléfono</span>
+                <input type="tel" name="phone" autocomplete="tel" placeholder="+56 9 1234 5678">
+              </label>
+              <label class="auth__field">
+                <span>Contraseña</span>
+                <input type="password" name="password" required autocomplete="new-password" minlength="4" placeholder="Mínimo 4 caracteres">
+              </label>
+              <button type="submit" class="btn btn--primary btn--block">Crear cuenta</button>
+              <p class="auth__switch">¿Ya tienes cuenta? <button type="button" class="auth__link" data-goto="login">Inicia sesión</button></p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- CON SESIÓN: perfil ---------- -->
+      <div class="cuenta-perfil" id="cuentaPerfil" hidden>
+        <div class="cuenta-perfil__card">
+          <div class="cuenta-perfil__avatar" id="perfilAvatar">?</div>
+          <h2 id="perfilNombre">—</h2>
+          <p class="cuenta-perfil__email" id="perfilEmail">—</p>
+
+          <div class="cuenta-perfil__info">
+            <div>
+              <span>Teléfono</span>
+              <strong id="perfilTelefono">—</strong>
+            </div>
+            <div>
+              <span>Cliente desde</span>
+              <strong id="perfilDesde">—</strong>
+            </div>
+          </div>
+
+          <div class="cuenta-perfil__actions">
+            <a href="productos.html" class="btn btn--primary">Ver catálogo</a>
+            <button type="button" class="btn btn--light" id="logoutCustomerBtn">Cerrar sesión</button>
+          </div>
+        </div>
+
+        <div class="cuenta-perfil__note">
+          <img src="img/mascota/mascota-idea.png" alt="" class="cuenta-perfil__note-mascota">
+          <p>Muy pronto podrás ver aquí el historial de tus pedidos y cotizaciones.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>

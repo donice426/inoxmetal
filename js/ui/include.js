@@ -4,10 +4,9 @@
    y lo reemplaza por el contenido de ese archivo. Así cada
    sección de la página (header, hero, footer, etc.) vive en
    su propio HTML dentro de la carpeta partials/.
-   Al terminar, dispara el evento "includes:loaded" en
-   document — los demás scripts (site-ui.js, home.js, etc.)
-   esperan ese evento en vez de "DOMContentLoaded" para
-   asegurarse de que las secciones ya estén insertadas.
+   Al terminar, dispara el evento "includes:loaded" en document —
+   los demás scripts esperan ese evento en vez de "DOMContentLoaded"
+   para asegurarse de que las secciones ya estén insertadas.
    ========================================= */
 
 (function () {

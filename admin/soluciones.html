@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soluciones | Panel InoxMetal Ingeniería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+    <div data-include="partials/sidebar.html"></div>
+
+    <main class="admin-main">
+      <button class="admin-menu-toggle" id="adminMenuToggle" aria-label="Abrir menú">☰</button>
+
+      <div class="admin-topbar">
+        <div>
+          <h1>Soluciones de Ingeniería</h1>
+          <p>Publica los servicios que se muestran en la página "Soluciones de Ingeniería"</p>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h2>Agregar solución</h2>
+        <form class="admin-form" id="solucionForm">
+          <div class="form-row">
+            <label>
+              Ícono (emoji)
+              <input type="text" name="icon" maxlength="4" placeholder="🛠️">
+              <span class="admin-form__hint">Opcional. Un emoji representativo (por defecto 🛠️).</span>
+            </label>
+            <label>
+              Título
+              <input type="text" name="title" required placeholder="Ej: Diseño mecánico en 3D">
+            </label>
+          </div>
+          <label>
+            Descripción
+            <textarea name="description" rows="3" placeholder="Describe brevemente el servicio"></textarea>
+          </label>
+          <div class="admin-form__actions">
+            <button type="submit" class="admin-btn">＋ Publicar solución</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="admin-card">
+        <h2>Soluciones publicadas</h2>
+        <div id="solucionesList"></div>
+        <p class="admin-empty" id="solucionesEmpty" hidden>Aún no has publicado soluciones. Agrega la primera con el formulario de arriba.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/core/storage.js"></script>
+  <script src="../js/core/http.js"></script>
+  <script src="../js/core/utils.js"></script>
+  <script src="../js/data/datasource.js"></script>
+  <script src="../js/data/store.js"></script>
+  <script src="../js/auth/admin-auth.js"></script>
+  <script src="../js/ui/include.js"></script>
+  <script src="js/admin-ui.js"></script>
+  <script src="js/pages/soluciones.js"></script>
+</body>
+</html>
